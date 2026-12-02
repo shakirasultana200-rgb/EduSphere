@@ -3,6 +3,7 @@ router.use(['/students', '/teachers', '/attendance', '/grades', '/dashboard', '/
 const scoped = [protect, applyTeacherScope];
 const crud = (path,type, roles) => { router.get(path, ...scoped, authorize(...roles), c.list(type)); router.post(path, ...scoped, authorize(...roles), c.create(type)); router.patch(`${path}/:id`, ...scoped, authorize(...roles), c.update(type)); router.delete(`${path}/:id`, ...scoped, authorize(...roles), c.remove(type)); };
 router.get('/students', ...scoped, authorize('admin', 'teacher'), c.list('students'));
+router.get('/subjects', ...scoped, authorize('admin', 'teacher'), c.subjects);
 router.post('/students', ...scoped, authorize('admin'), c.create('students'));
 router.patch('/students/:id', ...scoped, authorize('admin'), c.update('students'));
 router.delete('/students/:id', ...scoped, authorize('admin'), c.remove('students'));
